@@ -1,0 +1,21 @@
+{
+  "date": "MON 30 NOV",
+  "wind_line": "SE wind 14 km/h  ·  Atlantic 14.8°C  ·  False Bay 17.1°C",
+  "spots": [
+    {"rank": 1, "name": "Clifton 4th Beach", "kind": "Beach", "score": 100, "temp": "14.8°C", "wind": "SE 14 km/h", "protected_from": "SE, S",
+     "story_label": "Did you know?",
+     "story": "Clifton's four beaches are numbered 1st to 4th from north to south, split by granite boulders.",
+     "story_extra": "The area was once called Skoenmakers Gat, after a deserter's cave.",
+     "rows": [[true, "Lifeguards listed"], [true, "Changerooms"], [false, "Limited access"], [true, "Blue Flag beach"]]},
+    {"rank": 2, "name": "Llandudno", "kind": "Beach", "score": 100, "temp": "14.8°C", "wind": "SE 14 km/h", "protected_from": "SE, E, NE",
+     "story_label": "Did you know?",
+     "story": "In July 1977 a gale drove the tanker Romelia ashore at Sunset Rocks while it was under tow.",
+     "story_extra": "It broke in two, and the wreck is now a popular shore dive.",
+     "rows": [[true, "Lifeguards listed"], [true, "Changerooms"], [false, "Limited access"], [true, "Blue Flag beach"]]},
+    {"rank": 3, "name": "Bikini Beach", "kind": "Beach", "score": 100, "temp": "17.1°C", "wind": "SE 14 km/h", "protected_from": "SE, S, SW",
+     "story_label": "Did you know?",
+     "story": "The giant anchor and GB in painted stones above Gordon's Bay stand for General Botha.",
+     "story_extra": "That was the name of an old training base. The town honours explorer R.J. Gordon.",
+     "rows": [[false, "No lifeguards listed"], [false, "No changerooms"], [false, "Limited access"], [true, "Blue Flag beach"]]}
+  ]
+}
