@@ -1,0 +1,462 @@
+{
+ "date": "2026-12-02",
+ "generated_at": "2026-12-02T04:45:40.537550+00:00",
+ "conditions": {
+  "wind_speed": 10,
+  "wind_direction": "S",
+  "tide_phase": "low",
+  "tide_status": "rising",
+  "spring_tide": false,
+  "water_temp_atlantic": 14.5,
+  "water_temp_falsebay": 17.7,
+  "timestamp": "2026-12-02T03:00:52.999+00:00"
+ },
+ "spots": [
+  {
+   "name": "Bikini Beach",
+   "kind": "Beach",
+   "score": 100,
+   "protected_now": true,
+   "protected_from": [
+    "SE",
+    "S",
+    "SW"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": true,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "A compact Blue Flag beach tucked beside Gordon's Bay harbour on the far eastern shore of False Bay, with panoramic views of the Hottentots Holland mountains. Warm, calm and clear water; named after the Stellenbosch students who have long made it their summer haunt."
+  },
+  {
+   "name": "Clifton 4th Beach",
+   "kind": "Beach",
+   "score": 100,
+   "protected_now": true,
+   "protected_from": [
+    "SE",
+    "S"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": false,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "Cape Town's glamour beach, sheltered from SE wind by Lion's Head. Powdery white sand, icy Atlantic water and yachts anchoring offshore in summer. The most family-friendly of Clifton's four granite-boulder-separated coves."
+  },
+  {
+   "name": "Boulders Beach",
+   "kind": "Beach",
+   "score": 90,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "N"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "high",
+   "dog_policy": "",
+   "description": "A world-famous penguin sanctuary within Table Mountain National Park, where a colony of around 3,000 endangered African penguins lives freely among 540-million-year-old granite boulders. Wooden boardwalks allow close-up observation; entry fee applies."
+  },
+  {
+   "name": "Dalebrook Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 85,
+   "protected_now": true,
+   "protected_from": [
+    "NW",
+    "W",
+    "SW",
+    "S"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": true,
+   "accessible": false,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "Built in 1907, one of Cape Town's oldest and most beloved tidal pools in Kalk Bay, facing east to catch the morning sunrise over False Bay. A large central boulder is a landmark for the strong swimming community here; maintained using eco-friendly methods since 2017."
+  },
+  {
+   "name": "Fish Hoek",
+   "kind": "Beach",
+   "score": 85,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "One of False Bay's safest and most family-friendly beaches. 1.5km of flat white sand in a sheltered bay with warmer waters than the Atlantic side. Colourful Victorian bathing boxes, shark spotters on duty, and the scenic Jager Walk leading to coastal rock pools."
+  },
+  {
+   "name": "Llandudno",
+   "kind": "Beach",
+   "score": 85,
+   "protected_now": false,
+   "protected_from": [
+    "SE",
+    "E",
+    "NE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "A secluded cove between Camps Bay and Hout Bay, framed by giant granite boulders and fynbos-covered mountains. No shops or streetlights; limited parking keeps it peacefully uncrowded. Powerful waves attract experienced surfers; Sunset Rocks is a classic sundowner spot."
+  },
+  {
+   "name": "Maiden's Cove Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 85,
+   "protected_now": true,
+   "protected_from": [
+    "SE",
+    "S",
+    "E"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "Two sheltered tidal pools among granite boulders between Clifton and Camps Bay, with views of the Twelve Apostles and grassy braai and picnic lawns. Historically significant as one of few beaches accessible to people of colour during apartheid; magical at sunset."
+  },
+  {
+   "name": "Muizenberg",
+   "kind": "Beach",
+   "score": 85,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "SW"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "Cape Town's legendary beginner surf beach on the warmer False Bay side, home to Surfer's Corner and over 100 years of surfing history. Gentle rolling waves, colourful Victorian bathing boxes, and shark spotters on the hills above."
+  },
+  {
+   "name": "Glen Cairn",
+   "kind": "Beach",
+   "score": 80,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "SW"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "A relaxed, locals-favourite False Bay beach between Fish Hoek and Simon's Town, reachable by train. Gentle seas suit swimmers and bodyboarders; a tidal pool sits on the southern end and the wide bay offers excellent whale watching from June to November."
+  },
+  {
+   "name": "Hout Bay",
+   "kind": "Beach",
+   "score": 80,
+   "protected_now": false,
+   "protected_from": [
+    "N",
+    "NE",
+    "E"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "A broad arc of white sand framed by the towering cliffs of Chapman's Peak and the Sentinel in a historic fishing village bay. Calm swimming and watersports, with a working harbour nearby full of seafood restaurants and the popular Bay Harbour craft market."
+  },
+  {
+   "name": "Seaforth Beach",
+   "kind": "Beach",
+   "score": 80,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "N"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": true,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "The 'free alternative' to Boulders Beach. A beautiful, granite-boulder-framed cove in Simon's Town where African penguins regularly venture across from the nearby colony. Grassy slopes perfect for picnics, calm water safe for children, and a beachfront restaurant."
+  },
+  {
+   "name": "Smitswinkel Bay",
+   "kind": "Beach",
+   "score": 80,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "N",
+    "NE"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "One of Cape Town's best-kept secrets - a remote, car-free bay reached by a steep 15-minute hike just before Cape Point Reserve. Famous among divers for five deliberately-sunk navy wrecks forming an artificial reef; pristine rock pools and sweeping False Bay views."
+  },
+  {
+   "name": "Windmill Beach",
+   "kind": "Beach",
+   "score": 80,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "A tranquil boulder-sheltered beach tucked behind Simon's Town's golf course, very similar in character to nearby Boulders. Penguins from the adjacent colony regularly wander across; calm False Bay water and a grassy picnic slope make it ideal for families."
+  },
+  {
+   "name": "Dias Beach",
+   "kind": "Beach",
+   "score": 70,
+   "protected_now": false,
+   "protected_from": [
+    "N",
+    "NE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "high",
+   "dog_policy": "",
+   "description": "One of the Cape's most remote and spectacular beaches, accessible only by a steep hike inside Cape Point Nature Reserve. Powerful Atlantic swells crash beneath towering cliffs. Swimming is unsafe, but the raw, end-of-the-world scenery is unforgettable."
+  },
+  {
+   "name": "Camps Bay",
+   "kind": "Beach",
+   "score": 65,
+   "protected_now": false,
+   "protected_from": [
+    "E"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "Cape Town's iconic 'see and be seen' beach, backed by the Twelve Apostles and fronted by a palm-lined strip of upscale bars and restaurants. Wide white sand with strong Atlantic waves and a legendary sundowner culture."
+  },
+  {
+   "name": "Melkbosstrand",
+   "kind": "Beach",
+   "score": 65,
+   "protected_now": false,
+   "protected_from": [
+    "E",
+    "SE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "A long Atlantic beach 30km north of Cape Town, offering classic views of Table Mountain and Robben Island across Table Bay. Wide, flat sands with a promenade and restaurants; popular for kitesurfing, family outings, and watching spectacular west-facing sunsets."
+  },
+  {
+   "name": "Silwerstroomstrand",
+   "kind": "Beach",
+   "score": 65,
+   "protected_now": false,
+   "protected_from": [
+    "E",
+    "SE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": true,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "A wide, open Atlantic beach 65km north of Cape Town, prized for its vast space and clean Blue Flag waters. The Silwerstroom Resort provides braai facilities and a beach pool, making it a popular family day-trip escape; strong westerlies attract kitesurfers."
+  },
+  {
+   "name": "Bloubergstrand",
+   "kind": "Beach",
+   "score": 60,
+   "protected_now": false,
+   "protected_from": [
+    "E",
+    "SE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "low",
+   "dog_policy": "",
+   "description": "Home to the most iconic postcard view of Table Mountain across Table Bay, and Cape Town's premier kitesurfing destination. The Cape Doctor SE wind blows strong and constant, making this one of the world's top spots for kiteboarders and windsurfers."
+  },
+  {
+   "name": "Scarborough",
+   "kind": "Beach",
+   "score": 60,
+   "protected_now": false,
+   "protected_from": [],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": false,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "medium",
+   "dog_policy": "",
+   "description": "A wild, unhurried conservation village beach at the edge of Cape Point Nature Reserve, backed by low fynbos dunes and craggy peaks. Beloved by surfers, dog walkers, and those seeking unspoiled Atlantic scenery, and rarely crowded even at peak season."
+  },
+  {
+   "name": "Kalk Bay Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 55,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": false,
+   "accessible": false,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "A charming tidal pool set within the eclectic harbour village of Kalk Bay, tucked between St James and Dalebrook. Sheltered enough for calm swimming and surrounded by the antique shops, galleries and seafood restaurants that give Kalk Bay its unmistakable character."
+  },
+  {
+   "name": "Oudekraal Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 55,
+   "protected_now": false,
+   "protected_from": [
+    "SE",
+    "E",
+    "NE"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "A secluded SANParks picnic spot within Table Mountain National Park, with a rock pool set among milkwood trees and ancient Atlantic boulders. Known for superb snorkelling through rich kelp forests and diverse marine life; a peaceful escape with mountain and ocean views."
+  },
+  {
+   "name": "St James Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 55,
+   "protected_now": false,
+   "protected_from": [
+    "NW",
+    "W",
+    "SW"
+   ],
+   "sea_temp": 17.7,
+   "ocean_side": "falsebay",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": false,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "Cape Town's most photographed tidal pool, framed by iconic multicoloured Victorian bathing huts against a backdrop of mountains. Large, calm and family-friendly with easy wade-in access; right beside the train station and one of the False Bay coast's most cheerful spots."
+  },
+  {
+   "name": "Camps Bay Tidal Pool",
+   "kind": "Tidal pool",
+   "score": 35,
+   "protected_now": false,
+   "protected_from": [
+    "E"
+   ],
+   "sea_temp": 14.5,
+   "ocean_side": "atlantic",
+   "blue_flag": false,
+   "lifeguards": true,
+   "changerooms_facilities": true,
+   "accessible": true,
+   "tide_relevance": "critical",
+   "dog_policy": "",
+   "description": "A bracing Atlantic tidal pool at the southern end of Camps Bay beach, with spectacular views of the Twelve Apostles. The cold water is a refreshing contrast to the glamorous strip just steps away; a favourite with locals for sunrise and sunset swims."
+  }
+ ]
+}
