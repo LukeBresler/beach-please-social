@@ -20,6 +20,8 @@ def wrap(d, text, f, width):
     if cur: lines.append(cur)
     return lines
 
+WEBSITE = "beachpleaseapp.co.za"
+
 def wordmark(d, x, y, color):
     d.text((x, y), "Beach, please!", font=font(SCRIPT, 80), fill=color)
 
@@ -48,7 +50,7 @@ def slide1(data, out):
         y += 237
     d.rounded_rectangle([80, y + 10, 662, y + 60], 25, fill=YEL)
     d.text((104, y + 16), "SWIPE FOR THE STORY BEHIND EACH  >", font=font(B, 28), fill=NAVY)
-    d.text((80, H - 90), "Live scores in the free app", font=font(M, 30), fill="white")
+    d.text((80, H - 90), f"Live scores at {WEBSITE}", font=font(M, 30), fill="white")
     im.save(out)
 
 def tick(d, x, y, ok):
@@ -95,7 +97,7 @@ def spot_slide(data, s, out):
         tick(d, x + 22, yy + 28, ok)
         d.text((x + 82, yy + 30), text, font=font(M, 30), fill=NAVY)
     d.rectangle([0, H - 120, W, H], fill=TEAL)
-    d.text((80, H - 82), "Live scores in the free app", font=font(M, 30), fill="white")
+    d.text((80, H - 82), f"Live scores at {WEBSITE}", font=font(M, 30), fill="white")
     im.save(out)
     return s["_story_bottom"]
 

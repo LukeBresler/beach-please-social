@@ -21,6 +21,9 @@ BANNED = re.compile(
 def is_safe_text(text: str) -> bool:
     return not BANNED.search(text)
 
+WEBSITE = "beachpleaseapp.co.za"
+WEBSITE_LINE = f"Live scores: {WEBSITE}"
+
 HASHTAGS_BEACH = "#BeachPlease #CapeTown #CapeTownBeaches #TableMountain #SouthAfrica"
 HASHTAGS_POOL = "#BeachPlease #CapeTown #TidalPool #CapeTownBeaches #SouthAfrica"
 
@@ -88,6 +91,8 @@ def beach_of_the_slot(entry: dict, slot: str, seed: str, weather_line: "str | No
         *([weather_line] if weather_line else []),
         "",
         *([description, ""] if description else []),
+        WEBSITE_LINE,
+        "",
         HASHTAGS_POOL if is_pool else HASHTAGS_BEACH,
     ]
     return {"headline": headline, "caption": "\n".join(lines)}
@@ -111,6 +116,8 @@ def fact_caption(fact: dict, seed: str) -> dict:
         opener,
         "",
         fact["text"],
+        "",
+        WEBSITE_LINE,
         "",
         HASHTAGS_BEACH,
     ]
