@@ -40,12 +40,33 @@ def is_live() -> bool:
     return is_configured() and not dry_run_requested()
 
 
-def _request(method: str, url: str, what: str, **kwargs) -> dict:
-    """requests wrapper: raises InstagramError with Meta's message, never leaks the token."""
-    try:
-        resp = requests.request(method, url, timeout=30, **kwargs)
-    except requests.RequestException as e:
-        raise InstagramError(f"{what} failed: network error ({type(e).__name__})") from None
+class InstagramNetworkError(InstagramError):
+    """No usable answer from Meta (timeout, dropped connection, 5xx). The request
+    may or may not have taken effect on Meta's side."""
+    pass
+
+
+def _request(method: str, url: str, what: str, timeout: int = 30, retries: int = 0, **kwargs) -> dict:
+    """requests wrapper: raises InstagramError with Meta's message, never leaks the token.
+
+    retries > 0 retries ONLY network errors and 5xx answers, waiting 10s, 20s, ...
+    Only pass retries for calls that are harmless to repeat (container creation,
+    status checks, reads). Never for media_publish: use publish_container instead."""
+    for attempt in range(retries + 1):
+        try:
+            resp = requests.request(method, url, timeout=timeout, **kwargs)
+        except requests.RequestException as e:
+            resp, problem = None, f"network error ({type(e).__name__})"
+        else:
+            if resp.status_code < 500:
+                break
+            problem = f"HTTP {resp.status_code} from Meta"
+        if attempt < retries:
+            wait = 10 * (attempt + 1)
+            print(f"::warning::{what}: {problem}; retrying in {wait}s (attempt {attempt + 2} of {retries + 1})")
+            time.sleep(wait)
+        elif resp is None:
+            raise InstagramNetworkError(f"{what} failed: {problem}") from None
     if resp.ok:
         return resp.json()
     try:
@@ -53,7 +74,8 @@ def _request(method: str, url: str, what: str, **kwargs) -> dict:
     except ValueError:
         err = {}
     msg = err.get("message") or resp.text[:300]
-    raise InstagramError(
+    error_class = InstagramNetworkError if resp.status_code >= 500 else InstagramError
+    raise error_class(
         f"{what} failed: HTTP {resp.status_code}, Graph error code {err.get('code')}: {msg}"
     )
 
@@ -92,6 +114,8 @@ def publish_image(image_url: str, caption: str) -> dict:
         "post",
         f"{GRAPH_BASE}/{ig_user_id}/media",
         "Create media container",
+        timeout=90,
+        retries=2,
         data={"image_url": image_url, "caption": caption, "access_token": token},
     )
     creation_id = created["id"]
@@ -102,6 +126,7 @@ def publish_image(image_url: str, caption: str) -> dict:
             "get",
             f"{GRAPH_BASE}/{creation_id}",
             "Container status check",
+            retries=2,
             params={"fields": "status_code", "access_token": token},
         )
         status = s.get("status_code")
@@ -113,28 +138,65 @@ def publish_image(image_url: str, caption: str) -> dict:
     else:
         raise InstagramError(f"Media container never finished processing (last status: {status})")
 
-    return _request(
-        "post",
-        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
-        "Publish",
-        data={"creation_id": creation_id, "access_token": token},
-    )
+    return publish_container(creation_id, caption, "Publish")
 
 
-def already_posted(caption: str, hours: int = 36) -> bool:
+def publish_container(creation_id: str, caption: str, what: str) -> dict:
+    """media_publish, retried only when we can PROVE the first attempt did not post.
+
+    A timeout here is ambiguous: Meta may have published anyway. So after a network
+    failure we wait, then ask Meta two questions:
+      1. the container's own status_code (PUBLISHED means it went out), and
+      2. whether this exact caption is on the account.
+    Either says posted -> report success, no second attempt. Container still
+    FINISHED and caption absent -> retry once. Anything else, or a check that
+    cannot run -> stop with an error rather than risk a double post."""
+    ig_user_id = os.environ["IG_USER_ID"]
+    token = os.environ["IG_ACCESS_TOKEN"]
+    url = f"{GRAPH_BASE}/{ig_user_id}/media_publish"
+    data = {"creation_id": creation_id, "access_token": token}
+    try:
+        return _request("post", url, what, timeout=60, data=data)
+    except InstagramNetworkError as first:
+        print(f"::warning::{first}; checking whether it posted anyway before retrying")
+        time.sleep(20)
+        try:
+            status = _request("get", f"{GRAPH_BASE}/{creation_id}", f"{what} container check",
+                              retries=2, params={"fields": "status_code", "access_token": token}
+                              ).get("status_code")
+            posted = status == "PUBLISHED" or already_posted(caption, strict=True)
+        except InstagramError as e:
+            raise InstagramError(
+                f"{first}. Could not confirm whether it posted ({e}), so NOT retrying "
+                "to avoid a double post. Check the account by hand."
+            ) from None
+        if posted:
+            print(f"::warning::{what}: it DID post (container {status}); not retrying")
+            return {"id": None, "note": "confirmed posted after a timed-out publish call"}
+        if status != "FINISHED":
+            raise InstagramError(f"{first}. Container is now {status}, so NOT retrying. Check the account by hand.")
+        print(f"::warning::{what}: not posted and container still FINISHED; retrying once")
+        return _request("post", url, f"{what} (retry)", timeout=60, data=data)
+
+
+def already_posted(caption: str, hours: int = 36, strict: bool = False) -> bool:
     """True if this exact caption is already on the account from the last `hours`.
     Stops a delayed or repeated workflow run from posting the same thing twice.
     If the check itself fails we warn loudly and carry on (a broken check must
-    not silently stop all posting)."""
+    not silently stop all posting) -- unless strict=True, where the error is
+    raised, because the caller is deciding whether a retry could double-post."""
     from datetime import datetime, timedelta, timezone
     try:
         data = _request(
             "get",
             f"{GRAPH_BASE}/{os.environ['IG_USER_ID']}/media",
             "Recent posts check",
+            retries=2,
             params={"fields": "caption,timestamp", "limit": 30, "access_token": os.environ["IG_ACCESS_TOKEN"]},
         )
     except InstagramError as e:
+        if strict:
+            raise
         print(f"::warning::Duplicate check could not run ({e}); posting without it")
         return False
     cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)

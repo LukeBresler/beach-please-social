@@ -27,7 +27,8 @@ from datetime import datetime, timedelta, timezone
 
 from copy_gen import is_safe_text
 from instagram_api import (GRAPH_BASE, InstagramError, _request, already_posted,
-                           dry_run_requested, is_configured, verify_token, wait_for_image)
+                           dry_run_requested, is_configured, publish_container, verify_token,
+                           wait_for_image)
 
 SAST = timezone(timedelta(hours=2))
 REPO = os.environ.get("GITHUB_REPOSITORY", "LukeBresler/beach-please-social")
@@ -42,7 +43,7 @@ class Skip(Exception):
 def _wait_finished(container_id: str, token: str, what: str) -> None:
     status = None
     for _ in range(20):
-        s = _request("get", f"{GRAPH_BASE}/{container_id}", f"{what} status check",
+        s = _request("get", f"{GRAPH_BASE}/{container_id}", f"{what} status check", retries=2,
                      params={"fields": "status_code", "access_token": token})
         status = s.get("status_code")
         if status == "FINISHED":
@@ -60,17 +61,18 @@ def publish_carousel(image_urls: list, caption: str) -> dict:
     children = []
     for i, url in enumerate(image_urls, 1):
         c = _request("post", f"{GRAPH_BASE}/{ig_user_id}/media", f"Create slide {i} container",
+                     timeout=90, retries=2,
                      data={"image_url": url, "is_carousel_item": "true", "access_token": token})
         _wait_finished(c["id"], token, f"Slide {i} container")
         children.append(c["id"])
 
     parent = _request("post", f"{GRAPH_BASE}/{ig_user_id}/media", "Create carousel container",
+                      timeout=90, retries=2,
                       data={"media_type": "CAROUSEL", "children": ",".join(children),
                             "caption": caption, "access_token": token})
     _wait_finished(parent["id"], token, "Carousel container")
 
-    return _request("post", f"{GRAPH_BASE}/{ig_user_id}/media_publish", "Publish carousel",
-                    data={"creation_id": parent["id"], "access_token": token})
+    return publish_container(parent["id"], caption, "Publish carousel")
 
 
 def load(date: str) -> tuple:
